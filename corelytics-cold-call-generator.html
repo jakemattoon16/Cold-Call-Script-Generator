@@ -1,0 +1,1098 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lane6 | Corelytics Cold Call Generator</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;}
+
+:root{
+  --bg:#080808;
+  --bg2:#0e0e0e;
+  --bg3:#161616;
+  --teal:#00D4C8;
+  --teal-dim:rgba(0,212,200,0.08);
+  --teal-mid:rgba(0,212,200,0.15);
+  --teal-glow:0 0 22px rgba(0,212,200,0.28);
+  --teal-glow-sm:0 0 12px rgba(0,212,200,0.18);
+  --border:rgba(255,255,255,0.07);
+  --border-teal:rgba(0,212,200,0.22);
+  --text:#e8e8e8;
+  --text-dim:#888;
+  --text-dimmer:#444;
+  --red:#ff4c4c;
+  --green:#00c87a;
+  --r:8px;
+  --rl:12px;
+}
+
+body{
+  font-family:'DM Sans',sans-serif;
+  background:var(--bg);
+  color:var(--text);
+  min-height:100vh;
+  background-image:
+    linear-gradient(rgba(0,212,200,0.018) 1px,transparent 1px),
+    linear-gradient(90deg,rgba(0,212,200,0.018) 1px,transparent 1px);
+  background-size:44px 44px;
+}
+
+/* ── HEADER ── */
+header{
+  border-bottom:1px solid var(--border);
+  padding:16px 32px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:18px;
+  background:rgba(8,8,8,0.96);
+  position:sticky;
+  top:0;
+  z-index:50;
+  backdrop-filter:blur(12px);
+}
+.brand{
+  font-family:'Syne',sans-serif;
+  font-size:15px;
+  font-weight:700;
+  letter-spacing:.04em;
+  white-space:nowrap;
+  color:var(--text);
+}
+.brand em{color:var(--teal);font-style:normal;}
+.brand-sep{color:var(--text-dimmer);margin:0 9px;}
+
+.api-wrap{display:flex;align-items:center;gap:10px;flex-shrink:0;}
+.api-lbl{font-size:10px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);}
+.api-input{
+  background:var(--bg3);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  color:var(--text);
+  font-family:'DM Sans',sans-serif;
+  font-size:12px;
+  padding:8px 14px;
+  width:260px;
+  transition:border-color .2s,box-shadow .2s;
+  letter-spacing:.03em;
+}
+.api-input:focus{outline:none;border-color:var(--teal);box-shadow:var(--teal-glow-sm);}
+.api-input::placeholder{color:var(--text-dimmer);}
+
+/* ── MAIN ── */
+main{max-width:1220px;margin:0 auto;padding:40px 32px 80px;}
+
+/* ── BUTTONS ── */
+.btn{
+  font-family:'DM Sans',sans-serif;
+  font-size:13px;
+  font-weight:500;
+  padding:10px 20px;
+  border:none;
+  border-radius:var(--r);
+  cursor:pointer;
+  transition:all .18s;
+  display:inline-flex;
+  align-items:center;
+  gap:7px;
+  letter-spacing:.01em;
+  white-space:nowrap;
+}
+.btn-primary{background:var(--teal);color:#000;font-weight:600;}
+.btn-primary:hover{background:#00ece4;box-shadow:var(--teal-glow);transform:translateY(-1px);}
+.btn-primary:active{transform:translateY(0);}
+.btn-primary:disabled{opacity:.38;cursor:not-allowed;transform:none;box-shadow:none;}
+
+.btn-ghost{background:transparent;border:1px solid var(--border);color:var(--text-dim);}
+.btn-ghost:hover{border-color:rgba(255,255,255,.18);color:var(--text);}
+.btn-ghost:disabled{opacity:.38;cursor:not-allowed;}
+
+.btn-teal{background:transparent;border:1px solid var(--border-teal);color:var(--teal);}
+.btn-teal:hover{background:var(--teal-dim);box-shadow:var(--teal-glow-sm);}
+.btn-teal:disabled{opacity:.38;cursor:not-allowed;}
+
+.btn-danger{background:transparent;border:1px solid rgba(255,76,76,.28);color:var(--red);font-size:12px;padding:7px 13px;}
+.btn-danger:hover{background:rgba(255,76,76,.08);}
+
+.btn-sm{font-size:12px;padding:7px 13px;}
+.btn-xs{font-size:11px;padding:5px 10px;}
+
+/* ── SECTION LABEL ── */
+.sec-lbl{
+  font-family:'Syne',sans-serif;
+  font-size:9.5px;
+  font-weight:600;
+  letter-spacing:.16em;
+  text-transform:uppercase;
+  color:var(--teal);
+  margin-bottom:10px;
+}
+
+/* ── INPUT SECTION ── */
+.input-section{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--rl);
+  padding:26px 28px;
+  margin-bottom:26px;
+}
+
+.hint{
+  background:var(--teal-dim);
+  border:1px solid var(--border-teal);
+  border-radius:var(--r);
+  padding:13px 16px;
+  margin-bottom:14px;
+  font-size:12px;
+  color:var(--text-dim);
+  line-height:1.75;
+}
+.hint code{color:var(--teal);font-family:'Courier New',monospace;font-size:11px;background:rgba(0,212,200,.06);padding:1px 5px;border-radius:3px;}
+.hint strong{color:var(--text);font-weight:500;}
+
+.paste-area{
+  width:100%;
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  color:var(--text);
+  font-family:'Courier New',monospace;
+  font-size:12px;
+  line-height:1.65;
+  padding:15px 16px;
+  resize:vertical;
+  min-height:130px;
+  transition:border-color .2s;
+}
+.paste-area:focus{outline:none;border-color:var(--border-teal);box-shadow:var(--teal-glow-sm);}
+.paste-area::placeholder{color:var(--text-dimmer);}
+
+.input-tabs{display:flex;gap:0;margin-bottom:14px;border-bottom:1px solid var(--border);}
+.itab{background:transparent;border:none;font-family:'DM Sans',sans-serif;font-size:12.5px;font-weight:500;color:var(--text-dim);padding:8px 16px 9px;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;transition:color .15s,border-color .15s;}
+.itab:hover{color:var(--text);}
+.itab.active{color:var(--teal);border-bottom-color:var(--teal);}
+.input-pane{display:none;}
+.input-pane.active{display:block;}
+
+.drop-zone{
+  width:100%;
+  min-height:130px;
+  background:var(--bg);
+  border:1.5px dashed var(--border);
+  border-radius:var(--r);
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:10px;
+  cursor:pointer;
+  transition:border-color .2s,background .2s;
+  padding:28px 20px;
+  text-align:center;
+}
+.drop-zone:hover,.drop-zone.drag-over{border-color:var(--teal);background:var(--teal-dim);}
+.drop-zone svg{opacity:.35;transition:opacity .2s;}
+.drop-zone:hover svg,.drop-zone.drag-over svg{opacity:.7;}
+.dz-title{font-size:14px;font-weight:500;color:var(--text-dim);}
+.dz-sub{font-size:11.5px;color:var(--text-dimmer);}
+.dz-types{font-size:10.5px;color:var(--text-dimmer);margin-top:2px;}
+#fileInput{display:none;}
+.file-loaded{
+  background:rgba(0,200,122,.06);
+  border:1px solid rgba(0,200,122,.22);
+  border-radius:var(--r);
+  padding:12px 16px;
+  display:flex;
+  align-items:center;
+  gap:12px;
+  font-size:13px;
+  color:var(--text);
+}
+.fl-ico{color:var(--green);flex-shrink:0;}
+.fl-name{font-weight:500;}
+.fl-size{font-size:11px;color:var(--text-dim);margin-left:4px;}
+.fl-clr{margin-left:auto;background:none;border:none;color:var(--text-dimmer);cursor:pointer;font-size:18px;line-height:1;padding:2px 4px;transition:color .15s;}
+.fl-clr:hover{color:var(--text);}
+
+.input-row{display:flex;gap:9px;margin-top:11px;align-items:center;}
+.parse-info{font-size:11.5px;color:var(--text-dim);margin-left:4px;}
+.parse-info strong{color:var(--teal);}
+
+/* ── SUMMARY BAR ── */
+.summary-bar{
+  display:none;
+  align-items:center;
+  gap:0;
+  padding:18px 26px;
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  margin-bottom:28px;
+}
+.summary-bar.on{display:flex;}
+.stat{text-align:center;padding:0 22px;}
+.stat:first-child{padding-left:0;}
+.stat-n{
+  font-family:'Syne',sans-serif;
+  font-size:28px;
+  font-weight:800;
+  color:var(--teal);
+  line-height:1;
+  margin-bottom:4px;
+  transition:color .3s;
+}
+.stat-n.complete{color:var(--green);}
+.stat-l{font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em;}
+.sum-div{width:1px;height:44px;background:var(--border);flex-shrink:0;}
+.sum-actions{margin-left:auto;display:flex;gap:9px;align-items:center;}
+
+/* ── CARDS ── */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(500px,1fr));
+  gap:16px;
+}
+
+.lead-card{
+  background:var(--bg2);
+  border:1px solid var(--border);
+  border-radius:var(--rl);
+  padding:22px 24px;
+  transition:border-color .25s;
+  position:relative;
+  overflow:hidden;
+}
+.lead-card::after{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:2px;
+  background:linear-gradient(90deg,transparent 0%,var(--teal) 50%,transparent 100%);
+  opacity:0;
+  transition:opacity .35s;
+}
+.lead-card.done::after{opacity:1;}
+.lead-card.generating{border-color:var(--border-teal);}
+.lead-card.error{border-color:rgba(255,76,76,.22);}
+
+.card-top{
+  display:flex;
+  align-items:flex-start;
+  justify-content:space-between;
+  gap:12px;
+  margin-bottom:12px;
+}
+.card-name{
+  font-family:'Syne',sans-serif;
+  font-size:15.5px;
+  font-weight:700;
+  color:#fff;
+  margin-bottom:3px;
+}
+.card-sub{font-size:12px;color:var(--text-dim);}
+.card-sub .co{color:var(--teal);}
+
+/* STATUS BADGE */
+.sbadge{
+  display:inline-flex;
+  align-items:center;
+  gap:6px;
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.08em;
+  text-transform:uppercase;
+  padding:4px 10px;
+  border-radius:20px;
+  flex-shrink:0;
+}
+.s-idle{background:rgba(255,255,255,.03);color:var(--text-dimmer);border:1px solid var(--border);}
+.s-generating{background:rgba(0,212,200,.07);color:var(--teal);border:1px solid var(--border-teal);}
+.s-done{background:rgba(0,200,122,.07);color:var(--green);border:1px solid rgba(0,200,122,.22);}
+.s-error{background:rgba(255,76,76,.07);color:var(--red);border:1px solid rgba(255,76,76,.22);}
+
+.dot{width:6px;height:6px;border-radius:50%;background:currentColor;display:inline-block;flex-shrink:0;}
+.dot.blink{animation:blink 1.1s ease-in-out infinite;}
+@keyframes blink{0%,100%{opacity:1;transform:scale(1);}50%{opacity:.3;transform:scale(.75);}}
+
+/* METADATA CHIPS */
+.meta-row{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:11px;}
+.mchip{display:flex;align-items:center;gap:4px;font-size:11px;color:var(--text-dim);}
+.mchip svg{opacity:.45;}
+
+/* PAIN POINT */
+.pain-chip{
+  background:var(--teal-dim);
+  border:1px solid var(--border-teal);
+  border-radius:6px;
+  padding:10px 13px;
+  margin-bottom:14px;
+}
+.pain-lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--teal);margin-bottom:4px;}
+.pain-txt{font-size:12.5px;color:var(--text-dim);line-height:1.65;}
+
+/* CARD FOOTER */
+.card-actions{display:flex;gap:8px;flex-wrap:wrap;}
+
+/* SCRIPT AREA */
+.script-area{
+  margin-top:16px;
+  border-top:1px solid var(--border);
+  padding-top:16px;
+  display:none;
+}
+.script-area.on{display:block;}
+.script-lbl{font-size:9px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--text-dimmer);margin-bottom:8px;}
+.script-box{
+  background:var(--bg);
+  border:1px solid var(--border);
+  border-radius:var(--r);
+  padding:14px 16px;
+  font-size:13.5px;
+  line-height:1.78;
+  color:var(--text);
+  white-space:pre-wrap;
+  font-family:'DM Sans',sans-serif;
+  min-height:60px;
+  transition:border-color .2s;
+}
+.script-box.live{border-color:var(--border-teal);}
+.script-row{display:flex;align-items:center;justify-content:space-between;margin-top:9px;}
+.copy-ok{font-size:11px;color:var(--teal);opacity:0;transition:opacity .2s;}
+.copy-ok.on{opacity:1;}
+.err-msg{font-size:12px;color:var(--red);margin-top:9px;line-height:1.55;}
+
+/* SKELETON */
+.skel{
+  background:linear-gradient(90deg,var(--bg3) 0%,rgba(255,255,255,.04) 50%,var(--bg3) 100%);
+  background-size:200% 100%;
+  animation:shimmer 1.5s infinite;
+  border-radius:4px;
+  height:13px;
+  margin:6px 0;
+}
+.skel.w-l{width:88%;}
+.skel.w-m{width:65%;}
+.skel.w-s{width:42%;}
+@keyframes shimmer{0%{background-position:200% 0;}100%{background-position:-200% 0;}}
+
+/* EMPTY STATE */
+.empty{text-align:center;padding:88px 40px;color:var(--text-dimmer);}
+.empty-ico{font-size:46px;margin-bottom:18px;}
+.empty-h{font-family:'Syne',sans-serif;font-size:19px;font-weight:600;color:var(--text-dim);margin-bottom:8px;}
+.empty-p{font-size:13px;line-height:1.68;}
+
+/* CORS NOTICE */
+.cors-notice{
+  background:rgba(255,76,76,.06);
+  border:1px solid rgba(255,76,76,.2);
+  border-radius:var(--r);
+  padding:12px 16px;
+  font-size:12px;
+  color:rgba(255,150,150,.85);
+  line-height:1.65;
+  margin-bottom:20px;
+  display:none;
+}
+.cors-notice.on{display:block;}
+.cors-notice code{font-family:'Courier New',monospace;font-size:11.5px;color:#ff9090;background:rgba(255,76,76,.1);padding:1px 5px;border-radius:3px;}
+
+@media(max-width:860px){
+  header{flex-direction:column;align-items:flex-start;padding:14px 20px;}
+  main{padding:24px 18px 60px;}
+  .cards-grid{grid-template-columns:1fr;}
+  .api-input{width:220px;}
+  .summary-bar.on{flex-wrap:wrap;gap:14px;}
+  .sum-actions{margin-left:0;width:100%;}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="brand"><em>Lane6</em><span class="brand-sep">|</span>Corelytics Cold Call Generator</div>
+  <div class="api-wrap">
+    <span class="api-lbl">Anthropic API Key</span>
+    <input type="password" class="api-input" id="apiKey" placeholder="sk-ant-api03-..." autocomplete="off">
+  </div>
+</header>
+
+<main>
+
+  <div class="cors-notice" id="corsNotice">
+    <strong>CORS Notice:</strong> If scripts fail with a network error, this file may need to be served from a local HTTP server rather than opened directly from disk.
+    Run <code>python -m http.server 8080</code> in the folder containing this file, then open <code>http://localhost:8080/corelytics-cold-call-generator.html</code>
+  </div>
+
+  <!-- INPUT -->
+  <div class="input-section">
+    <div class="sec-lbl">Lead List Input</div>
+    <div class="hint">
+      <strong>Accepted formats:</strong> CSV, TSV, pipe-separated, or any delimited format with a header row.<br>
+      <strong>Required columns</strong> (auto-detected by name): <code>company_name</code> or <code>company</code> &nbsp;·&nbsp; <code>first_name</code> + <code>last_name</code> or <code>name</code> &nbsp;·&nbsp; <code>job_title</code> or <code>title</code> &nbsp;·&nbsp; <code>pain_point</code>, <code>finding</code>, or <code>notes</code><br>
+      <strong>Example row:</strong> <code>Dawson Logistics,Doug,Dawson,CEO,No real-time cash visibility across 12 regional depots — shortfalls go undetected until month-end close</code><br>
+      <strong>No pain point column?</strong> The tool falls back to <code>keywords</code>, <code>industry</code>, or other context columns.
+    </div>
+
+    <div class="input-tabs">
+      <button class="itab active" onclick="switchTab('paste',this)">Paste Text</button>
+      <button class="itab" onclick="switchTab('file',this)">Upload File</button>
+    </div>
+
+    <!-- PASTE PANE -->
+    <div class="input-pane active" id="pane-paste">
+      <textarea class="paste-area" id="pasteArea" placeholder="Paste your lead list here...&#10;&#10;Include a header row — the tool auto-detects CSV, TSV, pipe-separated, and semicolon-separated formats.&#10;Each row becomes a card with a Generate Script button."></textarea>
+    </div>
+
+    <!-- FILE PANE -->
+    <div class="input-pane" id="pane-file">
+      <input type="file" id="fileInput" accept=".csv,.tsv,.txt,.tab" onchange="handleFileSelect(event)">
+      <div class="drop-zone" id="dropZone" onclick="document.getElementById('fileInput').click()"
+           ondragover="handleDragOver(event)" ondragleave="handleDragLeave(event)" ondrop="handleDrop(event)">
+        <svg width="32" height="32" fill="none" stroke="currentColor" stroke-width="1.5" viewBox="0 0 24 24">
+          <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+          <polyline points="17 8 12 3 7 8"/>
+          <line x1="12" y1="3" x2="12" y2="15"/>
+        </svg>
+        <div class="dz-title">Drop your file here or click to browse</div>
+        <div class="dz-sub">Reads the file directly — no upload to any server</div>
+        <div class="dz-types">.csv &nbsp;·&nbsp; .tsv &nbsp;·&nbsp; .txt</div>
+      </div>
+      <div id="fileLoaded" style="display:none;"></div>
+    </div>
+
+    <div class="input-row">
+      <button class="btn btn-primary" onclick="loadLeads()">
+        <svg width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        Load Leads
+      </button>
+      <button class="btn btn-ghost" onclick="clearAll()">Clear</button>
+      <span class="parse-info" id="parseInfo"></span>
+    </div>
+  </div>
+
+  <!-- SUMMARY -->
+  <div class="summary-bar" id="summaryBar">
+    <div class="stat">
+      <div class="stat-n" id="sTotal">0</div>
+      <div class="stat-l">Leads Loaded</div>
+    </div>
+    <div class="sum-div"></div>
+    <div class="stat">
+      <div class="stat-n" id="sDone">0</div>
+      <div class="stat-l">Scripts Generated</div>
+    </div>
+    <div class="sum-div"></div>
+    <div class="stat">
+      <div class="stat-n" id="sRemain">0</div>
+      <div class="stat-l">Remaining</div>
+    </div>
+    <div class="sum-actions">
+      <button class="btn btn-ghost btn-sm" onclick="exportAll()">
+        <svg width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+        Export All
+      </button>
+      <button class="btn btn-teal" id="genAllBtn" onclick="toggleGenerateAll()">
+        <svg id="genAllIcon" width="12" height="12" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+        <span id="genAllLabel">Generate All</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- CARDS -->
+  <div id="container">
+    <div class="empty">
+      <div class="empty-ico">⚡</div>
+      <div class="empty-h">No leads loaded</div>
+      <div class="empty-p">Paste your lead list above and click Load Leads.<br>Each contact gets a personalized cold call intro script built from their specific pain point.</div>
+    </div>
+  </div>
+
+</main>
+
+<script>
+'use strict';
+
+// ══════════════════════════════════════════════
+// STATE
+// ══════════════════════════════════════════════
+let leads = [];
+let isGeneratingAll = false;
+let stopAll = false;
+
+// Persist API key
+const $apiKey = document.getElementById('apiKey');
+$apiKey.value = localStorage.getItem('l6_key') || '';
+$apiKey.addEventListener('input', () => localStorage.setItem('l6_key', $apiKey.value.trim()));
+
+// ══════════════════════════════════════════════
+// PARSING
+// ══════════════════════════════════════════════
+const COL = {
+  company:   ['company','companyname','organization','firm','business','account'],
+  firstName: ['firstname','fname','first'],
+  lastName:  ['lastname','lname','last'],
+  fullName:  ['name','contact','contactname','fullname','person','fullcontact'],
+  title:     ['title','jobtitle','role','position','jobrole','function','jobfunction'],
+  painPoint: ['painpoint','pain','finding','auditfinding','issue','problem','challenge','note','notes','context','insight','opportunity','auditresult'],
+  email:     ['email','emailaddress','mail','workemail'],
+  phone:     ['phone','mobile','mobilephone','workdirectphone','directphone','cell','mobilenumber'],
+  city:      ['city','town','municipality'],
+  state:     ['state','province','region'],
+};
+
+const norm = s => s.toLowerCase().replace(/[\s_\-\.]/g,'');
+
+function detectDelimiter(line) {
+  // Count candidates outside quoted regions
+  const tally = {',':0,'\t':0,'|':0,';':0};
+  let q = false;
+  for (const ch of line) {
+    if (ch === '"') { q = !q; continue; }
+    if (!q && tally[ch] !== undefined) tally[ch]++;
+  }
+  return Object.entries(tally).sort((a,b)=>b[1]-a[1])[0][0];
+}
+
+function parseLine(line, delim) {
+  const out = [];
+  let cur = '', q = false;
+  for (let i = 0; i < line.length; i++) {
+    const c = line[i];
+    if (c === '"') {
+      if (q && line[i+1] === '"') { cur += '"'; i++; }
+      else q = !q;
+    } else if (c === delim && !q) {
+      out.push(cur.trim()); cur = '';
+    } else cur += c;
+  }
+  out.push(cur.trim());
+  return out;
+}
+
+function buildColMap(headers) {
+  const map = {};
+  const norms = headers.map(norm);
+  for (const [field, aliases] of Object.entries(COL)) {
+    for (let i = 0; i < norms.length; i++) {
+      if (aliases.includes(norms[i]) && map[field] === undefined) {
+        map[field] = i;
+      }
+    }
+  }
+  return map;
+}
+
+function parseLeads(raw) {
+  const lines = raw.split(/\r?\n/).map(l => l.trim()).filter(Boolean);
+  if (!lines.length) return [];
+
+  const delim = detectDelimiter(lines[0]);
+  const headerCells = parseLine(lines[0], delim);
+  const normHeaders = headerCells.map(norm);
+  const allAliases = Object.values(COL).flat();
+  const hasHeaders = normHeaders.some(h => allAliases.includes(h));
+
+  let colMap, dataLines;
+  if (hasHeaders) {
+    colMap = buildColMap(headerCells);
+    dataLines = lines.slice(1);
+  } else {
+    // Positional fallback
+    colMap = { company:0, fullName:1, title:2, painPoint:3 };
+    dataLines = lines;
+  }
+
+  const get = (cells, field) => {
+    const idx = colMap[field];
+    return (idx !== undefined && cells[idx]) ? cells[idx].trim() : '';
+  };
+
+  return dataLines.map((line, i) => {
+    if (!line.trim()) return null;
+    const cells = parseLine(line, delim);
+
+    let fName = get(cells,'firstName');
+    let lName = get(cells,'lastName');
+    let full  = get(cells,'fullName');
+
+    if (!full && (fName || lName)) full = `${fName} ${lName}`.trim();
+    if (!fName && full) { const p = full.split(' '); fName = p[0]; lName = p.slice(1).join(' '); }
+
+    const company   = get(cells,'company');
+    const title     = get(cells,'title');
+    const email     = get(cells,'email');
+    const phone     = get(cells,'phone');
+    const city      = get(cells,'city');
+    const state     = get(cells,'state');
+    const location  = [city, state].filter(Boolean).join(', ');
+
+    let painPoint = get(cells,'painPoint');
+
+    // Fallback: mine other columns for context
+    if (!painPoint && hasHeaders) {
+      const fallbackKeys = ['keywords','industry','industryStd','departments','departmentsStd'];
+      const extras = [];
+      headerCells.forEach((h, idx) => {
+        if (fallbackKeys.some(k => norm(h).includes(norm(k)))) {
+          const val = (cells[idx] || '').trim();
+          if (val) extras.push(val.split(';')[0]); // first keyword only
+        }
+      });
+      painPoint = extras.slice(0,2).join(', ').substring(0, 200);
+    }
+    if (!painPoint) painPoint = 'General financial visibility and cash flow management challenges';
+
+    if (!company && !full) return null;
+
+    return {
+      id:        `lead-${Date.now()}-${i}`,
+      firstName: fName,
+      lastName:  lName,
+      fullName:  full || company,
+      company:   company || 'Unknown',
+      title,
+      painPoint,
+      email,
+      phone,
+      location,
+      status:    'idle',
+      script:    '',
+      error:     '',
+    };
+  }).filter(Boolean);
+}
+
+// ══════════════════════════════════════════════
+// INPUT TABS + FILE HANDLING
+// ══════════════════════════════════════════════
+let activeTab = 'paste';
+let loadedFileContent = '';
+
+function switchTab(tab, btn) {
+  activeTab = tab;
+  document.querySelectorAll('.itab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.input-pane').forEach(p => p.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById(`pane-${tab}`).classList.add('active');
+}
+
+function handleDragOver(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.add('drag-over');
+}
+function handleDragLeave(e) {
+  document.getElementById('dropZone').classList.remove('drag-over');
+}
+function handleDrop(e) {
+  e.preventDefault();
+  document.getElementById('dropZone').classList.remove('drag-over');
+  const file = e.dataTransfer.files[0];
+  if (file) readFile(file);
+}
+function handleFileSelect(e) {
+  const file = e.target.files[0];
+  if (file) readFile(file);
+}
+
+function readFile(file) {
+  const allowed = ['text/csv','text/tab-separated-values','text/plain','application/vnd.ms-excel',''];
+  const ext = file.name.split('.').pop().toLowerCase();
+  if (!['csv','tsv','txt','tab'].includes(ext) && !allowed.includes(file.type)) {
+    flash('Please upload a .csv, .tsv, or .txt file.'); return;
+  }
+  const reader = new FileReader();
+  reader.onload = ev => {
+    loadedFileContent = ev.target.result;
+    const lines = loadedFileContent.split(/\r?\n/).filter(Boolean).length;
+    const kb = (file.size / 1024).toFixed(1);
+    document.getElementById('dropZone').style.display = 'none';
+    document.getElementById('fileLoaded').style.display = 'flex';
+    document.getElementById('fileLoaded').innerHTML = `
+      <div class="file-loaded">
+        <span class="fl-ico">
+          <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path d="M13 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/>
+            <polyline points="13 2 13 9 20 9"/>
+          </svg>
+        </span>
+        <div>
+          <span class="fl-name">${file.name}</span>
+          <span class="fl-size">${kb} KB &nbsp;·&nbsp; ${lines} rows</span>
+        </div>
+        <button class="fl-clr" onclick="clearFile()" title="Remove file">&times;</button>
+      </div>`;
+  };
+  reader.readAsText(file);
+}
+
+function clearFile() {
+  loadedFileContent = '';
+  document.getElementById('fileInput').value = '';
+  document.getElementById('dropZone').style.display = 'flex';
+  document.getElementById('fileLoaded').style.display = 'none';
+  document.getElementById('fileLoaded').innerHTML = '';
+}
+
+// ══════════════════════════════════════════════
+// LOAD / CLEAR
+// ══════════════════════════════════════════════
+function loadLeads() {
+  let raw = '';
+  if (activeTab === 'file') {
+    raw = loadedFileContent.trim();
+    if (!raw) { flash('Upload a file first.'); return; }
+  } else {
+    raw = document.getElementById('pasteArea').value.trim();
+    if (!raw) { flash('Paste a lead list first.'); return; }
+  }
+  const parsed = parseLeads(raw);
+  if (!parsed.length) {
+    flash('No leads detected — check that your data has at least a company name and contact name.'); return;
+  }
+  leads = parsed;
+  render();
+  document.getElementById('parseInfo').innerHTML = `<strong>${leads.length}</strong> lead${leads.length!==1?'s':''} loaded`;
+}
+
+function clearAll() {
+  leads = [];
+  document.getElementById('pasteArea').value = '';
+  document.getElementById('parseInfo').textContent = '';
+  clearFile();
+  render();
+}
+
+// ══════════════════════════════════════════════
+// RENDER
+// ══════════════════════════════════════════════
+function render() {
+  const c = document.getElementById('container');
+  const bar = document.getElementById('summaryBar');
+
+  if (!leads.length) {
+    bar.classList.remove('on');
+    c.innerHTML = `
+      <div class="empty">
+        <div class="empty-ico">⚡</div>
+        <div class="empty-h">No leads loaded</div>
+        <div class="empty-p">Paste your lead list above and click Load Leads.<br>Each contact gets a personalized cold call intro script built from their specific pain point.</div>
+      </div>`;
+    return;
+  }
+
+  bar.classList.add('on');
+  syncStats();
+  c.innerHTML = `<div class="cards-grid">${leads.map(cardHTML).join('')}</div>`;
+}
+
+function cardHTML(lead) {
+  const { id, fullName, title, company, painPoint, email, phone, location, status, script, error } = lead;
+
+  const statusMap = { idle:'Idle', generating:'Generating', done:'Done', error:'Error' };
+  const classMap  = { idle:'s-idle', generating:'s-generating', done:'s-done', error:'s-error' };
+  const pulsing   = status === 'generating' ? ' blink' : '';
+
+  // Action buttons
+  let actionBtn = '';
+  if (status === 'idle') {
+    actionBtn = `<button class="btn btn-primary btn-sm" onclick="generate('${id}')">
+      <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+      Generate Script</button>`;
+  } else if (status === 'generating') {
+    actionBtn = `<button class="btn btn-ghost btn-sm" disabled>
+      <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+      Generating...</button>`;
+  } else if (status === 'done') {
+    actionBtn = `<button class="btn btn-ghost btn-sm" onclick="generate('${id}')">Regenerate</button>`;
+  } else if (status === 'error') {
+    actionBtn = `<button class="btn btn-danger" onclick="generate('${id}')">
+      <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="1 4 1 10 7 10"/><path d="M3.51 15a9 9 0 1 0 .49-4.5"/></svg>
+      Retry</button>`;
+  }
+
+  // Meta chips
+  const metaChips = [
+    email    ? `<span class="mchip"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>${esc(email)}</span>` : '',
+    phone    ? `<span class="mchip"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 13a19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 3.59 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L7.91 9.91a16 16 0 0 0 6.07 6.07l1.17-.91a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></svg>${esc(phone)}</span>` : '',
+    location ? `<span class="mchip"><svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>${esc(location)}</span>` : '',
+  ].filter(Boolean).join('');
+
+  // Script area
+  let scriptArea = '';
+  if (status === 'generating' || status === 'done' || status === 'error') {
+    const liveClass = status === 'generating' ? ' live' : '';
+    const scriptContent = script
+      ? esc(script)
+      : `<div class="skel w-l"></div><div class="skel w-m"></div><div class="skel w-s"></div>`;
+
+    const copyRow = status === 'done'
+      ? `<div class="script-row">
+           <span class="copy-ok" id="cpok-${id}">Copied to clipboard</span>
+           <button class="btn btn-ghost btn-xs" onclick="copyScript('${id}')">
+             <svg width="11" height="11" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+             Copy Script
+           </button>
+         </div>` : '';
+
+    const errMsg = error ? `<div class="err-msg">${esc(error)}</div>` : '';
+
+    scriptArea = `
+      <div class="script-area on">
+        <div class="script-lbl">Generated Script</div>
+        <div class="script-box${liveClass}" id="sbox-${id}">${scriptContent}</div>
+        ${copyRow}${errMsg}
+      </div>`;
+  }
+
+  return `
+    <div class="lead-card ${status}" id="card-${id}">
+      <div class="card-top">
+        <div>
+          <div class="card-name">${esc(fullName || company)}</div>
+          <div class="card-sub">${title ? esc(title) + ' &nbsp;·&nbsp; ' : ''}<span class="co">${esc(company)}</span></div>
+        </div>
+        <div class="sbadge ${classMap[status]}">
+          <span class="dot${pulsing}"></span> ${statusMap[status]}
+        </div>
+      </div>
+      ${metaChips ? `<div class="meta-row">${metaChips}</div>` : ''}
+      <div class="pain-chip">
+        <div class="pain-lbl">Audit Finding / Pain Point</div>
+        <div class="pain-txt">${esc(painPoint)}</div>
+      </div>
+      <div class="card-actions">${actionBtn}</div>
+      ${scriptArea}
+    </div>`;
+}
+
+function updateCard(lead) {
+  const el = document.getElementById(`card-${lead.id}`);
+  if (!el) return;
+  const tmp = document.createElement('div');
+  tmp.innerHTML = cardHTML(lead);
+  el.replaceWith(tmp.firstElementChild);
+}
+
+function syncStats() {
+  const total  = leads.length;
+  const done   = leads.filter(l => l.status === 'done').length;
+  const remain = total - done;
+  document.getElementById('sTotal').textContent  = total;
+  document.getElementById('sDone').textContent   = done;
+  document.getElementById('sRemain').textContent = remain;
+  document.getElementById('sDone').classList.toggle('complete', done === total && total > 0);
+}
+
+// ══════════════════════════════════════════════
+// SYSTEM PROMPT
+// ══════════════════════════════════════════════
+const SYSTEM = `You are writing cold call intro scripts for a sales rep named Jake selling Corelytics financial visibility software to business owners. Corelytics connects to a company's existing accounting or ERP system and surfaces financial risks, cash flow issues, and operational blind spots in plain language every day. No data entry, no spreadsheets, setup in hours.
+
+The script must follow this exact structure:
+
+Opening line: State your name, company, and a one-sentence reason for calling that references their specific pain point directly. Never generic. Sound like you already know something about their business.
+
+Bridge: One sentence that connects their pain point to what Corelytics solves. Use present-tense risk language. No buzzwords. No "AI-powered" or "dashboard" or "analytics platform."
+
+Ask: One question that gets them talking. Should be about their current process for handling the pain point, not about whether they want to buy something.
+
+Total script length: 4-6 sentences maximum. Conversational, not salesy. Operator-to-operator tone. Direct and confident. Never desperate. Sound like you already have enough business and you're calling because you genuinely think this is relevant to them.
+
+Avoid: "I was wondering," "I just wanted to," "I know you're busy," "quick call," "touching base," "reaching out," "synergy," "solution," "game changer," "revolutionary," any question that can be answered with a yes or no as the close.
+
+Use: Specific present-tense risk framing pulled directly from their audit finding. Short sentences. Plain language a business owner would use themselves.
+
+Output ONLY the script text. No labels, no formatting, no intro. Just the exact words Jake will say on the call.`;
+
+// ══════════════════════════════════════════════
+// GENERATE — SINGLE CARD (STREAMING)
+// ══════════════════════════════════════════════
+async function generate(id) {
+  const lead = leads.find(l => l.id === id);
+  if (!lead || lead.status === 'generating') return;
+
+  const key = $apiKey.value.trim();
+  if (!key) { flash('Enter your Anthropic API key in the top-right first.'); return; }
+
+  lead.status = 'generating';
+  lead.script = '';
+  lead.error  = '';
+  updateCard(lead);
+  syncStats();
+
+  const userMsg = `Generate a cold call intro script for this contact:
+
+Name: ${lead.fullName}
+Title: ${lead.title || 'Not specified'}
+Company: ${lead.company}
+Pain Point / Audit Finding: ${lead.painPoint}`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-api-key': key,
+        'anthropic-version': '2023-06-01',
+        'anthropic-dangerous-direct-browser-calls': 'true',
+      },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-6',
+        max_tokens: 400,
+        system: SYSTEM,
+        messages: [{ role: 'user', content: userMsg }],
+        stream: true,
+      }),
+    });
+
+    if (!res.ok) {
+      const body = await res.json().catch(() => ({}));
+      throw new Error(body?.error?.message || `API returned ${res.status}`);
+    }
+
+    const reader  = res.body.getReader();
+    const decoder = new TextDecoder();
+    let buf = '';
+
+    while (true) {
+      const { done, value } = await reader.read();
+      if (done) break;
+      buf += decoder.decode(value, { stream: true });
+      const lines = buf.split('\n');
+      buf = lines.pop();
+
+      for (const line of lines) {
+        if (!line.startsWith('data: ')) continue;
+        const d = line.slice(6).trim();
+        if (d === '[DONE]') continue;
+        try {
+          const evt = JSON.parse(d);
+          if (evt.type === 'content_block_delta' && evt.delta?.type === 'text_delta') {
+            lead.script += evt.delta.text;
+            const box = document.getElementById(`sbox-${id}`);
+            if (box) box.textContent = lead.script;
+          }
+        } catch {}
+      }
+    }
+
+    lead.status = 'done';
+
+  } catch (err) {
+    lead.status = 'error';
+    if (err.message.toLowerCase().includes('fetch') || err.message.toLowerCase().includes('cors') || err.message.toLowerCase().includes('network')) {
+      lead.error = 'Network/CORS error. See the notice at the top — run this file from a local HTTP server.';
+      document.getElementById('corsNotice').classList.add('on');
+    } else {
+      lead.error = err.message;
+    }
+  }
+
+  updateCard(lead);
+  syncStats();
+}
+
+// ══════════════════════════════════════════════
+// GENERATE ALL
+// ══════════════════════════════════════════════
+async function toggleGenerateAll() {
+  if (isGeneratingAll) {
+    stopAll = true;
+    return;
+  }
+
+  const key = $apiKey.value.trim();
+  if (!key) { flash('Enter your Anthropic API key first.'); return; }
+
+  const queue = leads.filter(l => l.status === 'idle' || l.status === 'error');
+  if (!queue.length) { flash('All scripts are already generated.'); return; }
+
+  isGeneratingAll = true;
+  stopAll = false;
+
+  const btn   = document.getElementById('genAllBtn');
+  const icon  = document.getElementById('genAllIcon');
+  const label = document.getElementById('genAllLabel');
+  label.textContent = 'Stop';
+  icon.innerHTML = '<rect x="3" y="3" width="18" height="18" rx="2" ry="2"/>';
+
+  for (let i = 0; i < queue.length; i++) {
+    if (stopAll) break;
+    await generate(queue[i].id);
+    if (stopAll) break;
+    if (i < queue.length - 1) await sleep(1600);
+  }
+
+  isGeneratingAll = false;
+  stopAll = false;
+  label.textContent = 'Generate All';
+  icon.innerHTML = '<polygon points="5 3 19 12 5 21 5 3"/>';
+}
+
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+
+// ══════════════════════════════════════════════
+// COPY
+// ══════════════════════════════════════════════
+function copyScript(id) {
+  const lead = leads.find(l => l.id === id);
+  if (!lead?.script) return;
+
+  const plain = lead.script.replace(/\*/g,'').trim();
+
+  navigator.clipboard.writeText(plain).then(() => {
+    const el = document.getElementById(`cpok-${id}`);
+    if (el) { el.classList.add('on'); setTimeout(() => el.classList.remove('on'), 2000); }
+  }).catch(() => {
+    const ta = document.createElement('textarea');
+    ta.value = plain;
+    document.body.appendChild(ta);
+    ta.select();
+    document.execCommand('copy');
+    ta.remove();
+  });
+}
+
+// ══════════════════════════════════════════════
+// EXPORT
+// ══════════════════════════════════════════════
+function exportAll() {
+  const done = leads.filter(l => l.status === 'done');
+  if (!done.length) { flash('No scripts generated yet.'); return; }
+
+  const text = done.map(l => {
+    const who = l.title ? `${l.title} at ${l.company}` : l.company;
+    return `${l.fullName} — ${who}\n${'─'.repeat(50)}\n${l.script}`;
+  }).join('\n\n\n');
+
+  const blob = new Blob([text], { type: 'text/plain' });
+  const a = Object.assign(document.createElement('a'), {
+    href: URL.createObjectURL(blob),
+    download: 'corelytics-cold-call-scripts.txt',
+  });
+  a.click();
+  URL.revokeObjectURL(a.href);
+}
+
+// ══════════════════════════════════════════════
+// HELPERS
+// ══════════════════════════════════════════════
+function esc(s) {
+  return (s||'').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;');
+}
+
+function flash(msg) {
+  const el = Object.assign(document.createElement('div'), {
+    textContent: msg,
+    style: 'position:fixed;bottom:28px;left:50%;transform:translateX(-50%);background:#1a1a1a;border:1px solid rgba(255,255,255,.12);color:#e8e8e8;font-family:DM Sans,sans-serif;font-size:13px;padding:11px 20px;border-radius:8px;z-index:999;white-space:nowrap;box-shadow:0 4px 20px rgba(0,0,0,.5);',
+  });
+  document.body.appendChild(el);
+  setTimeout(() => el.remove(), 3000);
+}
+</script>
+</body>
+</html>
